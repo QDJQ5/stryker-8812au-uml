@@ -99,7 +99,7 @@ jobs:
 
           sed -i 's/^#ccflags-y += -Wno-error=incompatible-pointer-types/ccflags-y += -Wno-error=incompatible-pointer-types/' Makefile
           grep -n 'incompatible-pointer-types' Makefile | head -2
-          echo 'ccflags-y += -mcmodel=large' >> Makefile
+          echo 'ccflags-y += -mcmodel=large -fno-plt' >> Makefile
 
           printf '%s\n' \
             '#ifndef RTW_COMPAT_7X_H' \
@@ -128,7 +128,7 @@ jobs:
           # warnings are expected here; the running kernel resolves them by
           # name at insmod time.
           make ARCH=um SUBARCH=arm64 KSRC="$GITHUB_WORKSPACE/kernel" \
-            KCFLAGS="-mcmodel=large" KBUILD_MODPOST_WARN=1 -j"$(nproc)" 2>&1 | tee build.log
+            KCFLAGS="-mcmodel=large -fno-plt" KBUILD_MODPOST_WARN=1 -j"$(nproc)" 2>&1 | tee build.log
           ls -la ./*.ko
 
       - name: Verify module
