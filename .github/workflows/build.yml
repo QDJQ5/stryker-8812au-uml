@@ -32,8 +32,8 @@ jobs:
           git clone --depth=1 -b um-arm64 \
             https://github.com/zalexdev/linux-um-arm64.git kernel
           cd kernel
-          if [ "$(git rev-parse HEAD)" != "32e5e10b81d8882bdaf77b71e4106a941840c750" ]; then
-            git fetch --depth=1 origin 32e5e10b81d8882bdaf77b71e4106a941840c750
+          if [ "$(git rev-parse HEAD)" != "8897487c52233cd00cf2850008ca068892f1ae91" ]; then
+            git fetch --depth=1 origin 8897487c52233cd00cf2850008ca068892f1ae91
             git checkout FETCH_HEAD
           fi
           git log -1 --format='HEAD %H%n%s'
@@ -43,7 +43,7 @@ jobs:
           set -euo pipefail
           cd kernel
           cp "$GITHUB_WORKSPACE/uml.config" .config
-          ./scripts/config --set-str LOCALVERSION "-g32e5e10b81d8"
+          ./scripts/config --set-str LOCALVERSION "-g8897487c5223"
           ./scripts/config --disable LOCALVERSION_AUTO
           make ARCH=um SUBARCH=arm64 olddefconfig
           grep -E '^CONFIG_(UML|64BIT|CFG80211|MAC80211|USBIP_VHCI_HCD|MODVERSIONS|MODULE_SIG|TRIM_UNUSED_KSYMS|LOCALVERSION)=' .config || true
@@ -138,7 +138,7 @@ jobs:
           echo "=== modinfo $KO ==="
           modinfo "$KO" | head -30
           echo "=== target vermagic ==="
-          echo "7.2.0-rc4-g32e5e10b81d8"
+          echo "7.2.0-rc4-g8897487c5223"
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp "$KO" "$GITHUB_WORKSPACE/out/"
 
